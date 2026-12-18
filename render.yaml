@@ -1,0 +1,42 @@
+# Render Blueprint for the Al Jawad Collections API.
+# Render dashboard > New > Blueprint > pick this repository. Fill in the secret values when asked.
+services:
+  - type: web
+    name: aljawad-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL # Supabase > Connect > Session pooler URI (with your DB password)
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: product-images
+      - key: CLIENT_URL # your Vercel URL, e.g. https://aljawad.vercel.app
+        sync: false
+      - key: BACKEND_URL # this service's URL, e.g. https://aljawad-api.onrender.com
+        sync: false
+      - key: JAZZCASH_MODE
+        value: sandbox
+      - key: JAZZCASH_MERCHANT_ID
+        sync: false
+      - key: JAZZCASH_PASSWORD
+        sync: false
+      - key: JAZZCASH_INTEGRITY_SALT
+        sync: false
+      - key: ACCOUNT_TITLE
+        value: Jawad Mustafa
+      - key: JAZZCASH_NUMBER
+        value: 0342-9861508
+      - key: EASYPAISA_NUMBER
+        value: 0342-9861508
