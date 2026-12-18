@@ -1,6 +1,7 @@
 const path = require('path');
 const fs = require('fs');
 const { Sequelize, Op } = require('sequelize');
+const pg = require('pg'); // loaded directly so Vercel includes it in the bundle
 
 const logging = process.env.DB_LOGGING === 'true' ? console.log : false;
 
@@ -11,6 +12,7 @@ if (process.env.DATABASE_URL) {
   const useSsl = process.env.DB_SSL !== 'false';
   sequelize = new Sequelize(process.env.DATABASE_URL, {
     dialect: 'postgres',
+    dialectModule: pg,
     logging,
     dialectOptions: {
       ...(useSsl ? { ssl: { require: true, rejectUnauthorized: false } } : {}),
